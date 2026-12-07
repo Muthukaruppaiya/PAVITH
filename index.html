@@ -198,6 +198,8 @@ h2{font:500 clamp(2.3rem,11cqw,3.1rem)/1.1 var(--serif);margin:8px 0 4px}
 .open .rays{opacity:1}
 .dglow{background:radial-gradient(ellipse at 50% 60%,#fffdf2,#ffe3a0 30%,#e0a24a 62%,#7a3a10)}
 
+.dl.r svg{transform:scaleX(-1)}
+
 /* numbers: lining (even-height) figures everywhere; these come last so the font shorthands above don't reset them */
 body *{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
 .cd b,.dt b,.sqin b{font-weight:600;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'lnum' 1,'tnum' 1}
@@ -322,7 +324,7 @@ for(const[x,y]of[[104,507],[296,507],[78,525],[322,525],[120,690],[280,690],[78,
 for(let i=0;i<40;i++){const x=20+rnd()*360,y=585+rnd()*130;fg+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(2+rnd()*2).toFixed(1)}" ry="1.3" fill="${rnd()<.6?'#d2304f':'#f5efe4'}" transform="rotate(${(rnd()*180)|0} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}
 fg+=`<rect width="400" height="720" fill="url(#gVig)"/><rect width="400" height="720" filter="url(#fFilm)" opacity=".55"/>`;
 const sc=document.querySelector('#curtain .scene');sc.querySelector('.bg').innerHTML=bg;sc.querySelector('.fg').innerHTML=fg;
-const lf=doorLeaf();sc.querySelector('.dl.l svg').innerHTML=lf;sc.querySelector('.dl.r svg').innerHTML=`<g transform="translate(100 0) scale(-1 1)">${lf}</g>`;
+const lf=doorLeaf();sc.querySelector('.dl.l svg').innerHTML=lf;sc.querySelector('.dl.r svg').innerHTML=lf; // mirrored with CSS, not an SVG transform: some browsers drop the wood and carving filters on flipped SVG content
 window.ART={DEFS,flame,diya,jas,rose,bud,tassel,quad,swag,strand,bell,leaf,lamp,urli,elephant,rnd:()=>rnd()};}
 </script>
 <canvas id="petals" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
