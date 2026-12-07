@@ -208,12 +208,146 @@ footer .btn.line{color:var(--gold-l);border-color:var(--gold-l)}
 .paper .count{gap:clamp(5px,2vw,18px)}.paper .count div{width:clamp(58px,16vw,104px)}.paper .count b{font-size:clamp(1.5rem,6vw,2rem)}
 .no-scroll-anim .paper{clip-path:none!important}
 @media (prefers-reduced-motion:reduce){.paper{clip-path:none!important;transition:none}.rod.b{transition:none}}
+
+/* --- temple entrance cover (carved doors scene) --- */
+#curtain{background:radial-gradient(ellipse at 50% 42%,#3a1d0c,#120804 72%);transition:background .9s 1.6s}
+#curtain.open{background:#0000}
+.scene{position:absolute;left:50%;top:50%;width:max(100vw,55.56vh);height:max(100vh,180vw);transform:translate(-50%,-50%);transform-origin:50% 40%;transition:transform 2.3s cubic-bezier(.5,0,.3,1) 1.2s,opacity 1s ease 2.2s}
+@media (min-aspect-ratio:3/4){.scene{width:55.56vh;height:100vh}}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene .fg{pointer-events:none}
+.dw{position:absolute;left:25%;top:15.28%;width:50%;height:54.86%;perspective:900px}
+.dglow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#fffbe8,#ffd98a 35%,#c9862a 70%,#5a2a0a);opacity:0;transition:opacity .7s .35s}
+.dl{position:absolute;top:0;bottom:0;width:50.4%;transition:transform 2.6s cubic-bezier(.55,0,.25,1) .3s,filter 2.6s .3s;backface-visibility:hidden}
+.dl svg{width:100%;height:100%;display:block}
+.dl.l{left:0;transform-origin:left center}.dl.r{right:0;transform-origin:right center}
+.open .dl.l{transform:rotateY(-100deg);filter:brightness(.6)}.open .dl.r{transform:rotateY(100deg);filter:brightness(.6)}
+.open .dglow{opacity:1}
+.open .scene{transform:translate(-50%,-50%) scale(2.5);opacity:0}
+.scene .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.2s ease-in-out infinite alternate}
+.scene .fl:nth-of-type(3n){animation-delay:-.5s}
+.bell{animation:bellsw 3.4s ease-in-out infinite alternate}
+@keyframes bellsw{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.open .bell{animation-duration:.45s}
+.seal{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(340px,90vw);padding:16px 14px 16px;border-radius:18px;background:#1a0a04d6;border:1px solid #d9ae55;outline-color:#d9ae5555;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);box-shadow:0 18px 40px #000c}
+.seal .suzhi{font-size:1.3rem;color:#e9c46a;margin-bottom:2px}
+.seal .ta{color:#e9c46a;margin-bottom:4px}
+.seal p{color:#f6dfa0;font-size:clamp(1.6rem,7.4vw,2rem);line-height:1.2;margin-bottom:4px}
+.seal small{color:#f3e6c8;margin-bottom:12px}
+.seal .hint{color:#e9c46aaa;margin-top:8px}
+.open .seal{transform:translateX(-50%) translateY(24px)}
+.hswag{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(100%,760px);z-index:2;pointer-events:none;filter:drop-shadow(0 6px 6px #0006)}
+.hero .wrap{padding-top:clamp(86px,24vw,150px)}
+@media (prefers-reduced-motion:reduce){.dl,.scene,.dglow{transition:none!important}.bell,.scene .fl{animation:none!important}}
+.seal{padding:12px 14px 12px;width:min(320px,88vw)}
+.seal .ta{display:none}.seal .suzhi{font-size:1.1rem}
+.seal p{font-size:clamp(1.35rem,6vw,1.75rem);line-height:1.15}
+.seal small{margin-bottom:10px;font-size:.95rem}.seal .btn{padding:9px 22px}.seal .hint{margin-top:6px;font-size:.78rem}
 </style>
 <div id="curtain" role="dialog" aria-label="Wedding invitation cover">
- <div class="doors" aria-hidden="true"><div class="burst"></div><div class="leaf l"><div class="pn"><b></b><b></b><b></b></div><i class="ring"></i></div><div class="leaf r"><div class="pn"><b></b><b></b><b></b></div><i class="ring"></i></div><div class="seam"></div></div><div class="lintel" aria-hidden="true"><span class="suzhi">உ</span></div>
- <div class="seal"><span class="suzhi" aria-hidden="true">உ</span><span class="ta">திருமண அழைப்பிதழ்</span><p>Pavithran<br>&amp;<br>Deva Dharshini</p><small>9 &amp; 10 December 2026</small><button class="btn" id="open" type="button">Open the doors</button><span class="hint">Tap to enter the celebration</span></div>
+ <div class="scene" aria-hidden="true"><svg class="bg" viewBox="0 0 400 720" preserveAspectRatio="none"></svg><div class="dw"><div class="dglow"></div><div class="dl l"><svg viewBox="0 0 100 395" preserveAspectRatio="none"></svg></div><div class="dl r"><svg viewBox="0 0 100 395" preserveAspectRatio="none"></svg></div></div><svg class="fg" viewBox="0 0 400 720" preserveAspectRatio="none"></svg></div>
+ <div class="seal"><span class="suzhi" aria-hidden="true">உ</span><span class="ta">திருமண அழைப்பிதழ்</span><p>Pavithran &amp; <span style="white-space:nowrap">Deva Dharshini</span></p><small>9 &amp; 10 December 2026</small><button class="btn" id="open" type="button">Open the doors</button><span class="hint">Tap to enter the celebration</span></div>
 </div>
 <div id="prog" aria-hidden="true"></div>
+<script>// Temple entrance scene: carved doors, bells, jasmine garlands, banana leaves, brass lamps, steps, kolam. Drawn in SVG so it stays sharp.
+{let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const DEFS=`<defs>
+<linearGradient id="gBrass" x1="0" x2="1"><stop offset="0" stop-color="#5a3a0a"/><stop offset=".3" stop-color="#c9973f"/><stop offset=".5" stop-color="#fff0b0"/><stop offset=".7" stop-color="#b8862f"/><stop offset="1" stop-color="#4a2e08"/></linearGradient>
+<linearGradient id="gWood" x1="0" x2="1"><stop offset="0" stop-color="#2a1408"/><stop offset=".25" stop-color="#5e371c"/><stop offset=".5" stop-color="#47280f"/><stop offset=".75" stop-color="#6a3f20"/><stop offset="1" stop-color="#2a1408"/></linearGradient>
+<linearGradient id="gPanel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e4526"/><stop offset=".5" stop-color="#4e2e15"/><stop offset="1" stop-color="#331d0c"/></linearGradient>
+<linearGradient id="gStone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a584c"/><stop offset=".12" stop-color="#3e322b"/><stop offset="1" stop-color="#211915"/></linearGradient>
+<linearGradient id="gPillar" x1="0" x2="1"><stop offset="0" stop-color="#160b05"/><stop offset=".45" stop-color="#4f3320"/><stop offset=".6" stop-color="#5d3d26"/><stop offset="1" stop-color="#160b05"/></linearGradient>
+<linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1408"/><stop offset=".5" stop-color="#5a341a"/><stop offset="1" stop-color="#2a1408"/></linearGradient>
+<radialGradient id="gJas" cx=".35" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f3eedf"/><stop offset="1" stop-color="#bfb59a"/></radialGradient>
+<radialGradient id="gRose" cx=".35" cy=".35"><stop offset="0" stop-color="#ffb3c4"/><stop offset=".6" stop-color="#e0506e"/><stop offset="1" stop-color="#9a1a36"/></radialGradient>
+<linearGradient id="gLeaf" x1="0" x2="1"><stop offset="0" stop-color="#174d1c"/><stop offset=".55" stop-color="#4aa544"/><stop offset="1" stop-color="#2a7a2e"/></linearGradient>
+<radialGradient id="gFlame" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffe27a"/><stop offset=".75" stop-color="#f2930d"/><stop offset="1" stop-color="#f2930d" stop-opacity="0"/></radialGradient>
+<radialGradient id="gHalo"><stop offset="0" stop-color="#ffc04a" stop-opacity=".5"/><stop offset="1" stop-color="#ffc04a" stop-opacity="0"/></radialGradient>
+<radialGradient id="gFloor" cx=".5" cy="0" r="1.1"><stop offset="0" stop-color="#4e3a2e"/><stop offset="1" stop-color="#100906"/></radialGradient>
+<radialGradient id="gVig" r=".8"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+</defs>`;
+const flame=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cy="-5" r="10" fill="url(#gHalo)"/><path class="fl" d="M0 0C-3.2 -2 -3 -6.5 0 -12C3 -6.5 3.2 -2 0 0Z" fill="url(#gFlame)"/></g>`;
+const diya=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-9 -2Q0 7 9 -2Q5 -4 0 -4Q-5 -4 -9 -2Z" fill="url(#gBrass)"/>${flame(6,-3,.75)}</g>`;
+const jas=(x,y,r=2.4)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#gJas)"/>`;
+const rose=(x,y,r=3.4)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#gRose)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r*.38).toFixed(1)}" fill="#8a1530" opacity=".55"/>`;
+const bud=(x,y,a)=>`<ellipse cx="${x}" cy="${y}" rx="1.4" ry="4.2" fill="url(#gJas)" transform="rotate(${a} ${x} ${y-3})"/>`;
+const tassel=(x,y)=>bud(x-3,y+4,18)+bud(x,y+5,0)+bud(x+3,y+4,-18)+bud(x-1.5,y+8,8)+bud(x+1.5,y+8,-8)+rose(x,y,3);
+function quad(p,t){const u=1-t;return[u*u*p[0]+2*u*t*p[2]+t*t*p[4],u*u*p[1]+2*u*t*p[3]+t*t*p[5]]}
+function swag(p,n=70){let s='',r='';for(const off of[-4,4,0])for(let i=0;i<=n;i++){const[x,y]=quad(p,i/n);
+  if(off===0&&i%6===3)r+=rose(x,y+off,4.2);else s+=jas(x+(rnd()-.5)*1.6,y+off+(rnd()-.5)*1.6,2.5)}
+ for(const t of[.18,.33,.5,.67,.82]){const[x,y]=quad(p,t),L=t===.5?34:22;s+=strand(x,y+5,y+5+L,false)}return s+r}
+function strand(x,y0,y1,end=true){let s='';for(let y=y0,i=0;y<y1;y+=4.6,i++)s+=i%6===5?rose(x,y,3):jas(x,y,2.3);return s+tassel(x,y1+2)}
+const bell=(x,y)=>`<g class="bell" style="transform-origin:${x}px 0px"><line x1="${x}" y1="0" x2="${x}" y2="${y}" stroke="#a87a2a" stroke-width="2.2" stroke-dasharray="3.5 1.5"/><g transform="translate(${x} ${y})"><circle cy="3" r="4.5" fill="url(#gBrass)"/><path d="M-15 34Q-15 6 0 5Q15 6 15 34L20 40H-20Z" fill="url(#gBrass)"/><path d="M-9 14H9M-12 24H12" stroke="#7a5214" stroke-width="1.2"/><rect x="-20" y="38" width="40" height="4" rx="2" fill="#8a6420"/><circle cy="46" r="4" fill="url(#gBrass)"/></g></g>`;
+function leaf(x,y,len,ang,w){let v='';for(let k=1;k<9;k++){const yy=-len*k/9.5;v+=`<path d="M${(w*.18).toFixed(1)} ${yy.toFixed(1)}L${(w*.85*Math.sin(Math.PI*k/9.5)+2).toFixed(1)} ${(yy+len*.06).toFixed(1)}" stroke="#0f3a12" stroke-width=".7" opacity=".55"/>`}
+ return`<g transform="translate(${x} ${y}) rotate(${ang})"><path d="M0 0C${w} ${-len*.22} ${w*1.15} ${-len*.72} ${w*.12} ${-len}C${-w*.55} ${-len*.82} ${-w*.62} ${-len*.3} 0 0Z" fill="url(#gLeaf)"/>${v}<path d="M0 0Q${w*.28} ${-len*.5} ${w*.12} ${-len}" stroke="#b5e09a" stroke-width="1.4" fill="none" opacity=".75"/></g>`}
+function lamp(x,b){let s=`<circle cx="${x}" cy="${b-190}" r="46" fill="url(#gHalo)"/><circle cx="${x}" cy="${b-112}" r="30" fill="url(#gHalo)"/>`;
+ s+=`<path d="M${x-28} ${b}L${x+28} ${b}L${x+17} ${b-11}L${x-17} ${b-11}Z" fill="url(#gBrass)"/><ellipse cx="${x}" cy="${b-11}" rx="17" ry="3.5" fill="#d9ae55"/>`;
+ s+=`<rect x="${x-3.2}" y="${b-182}" width="6.4" height="172" fill="url(#gBrass)"/>`;
+ for(const y of[b-38,b-70,b-140,b-160])s+=`<ellipse cx="${x}" cy="${y}" rx="7" ry="3.6" fill="url(#gBrass)"/>`;
+ s+=`<path d="M${x-24} ${b-110}Q${x} ${b-98} ${x+24} ${b-110}Q${x} ${b-115} ${x-24} ${b-110}Z" fill="url(#gBrass)"/>`+flame(x-19,b-112,.85)+flame(x+19,b-112,.85);
+ s+=`<path d="M${x-30} ${b-184}Q${x} ${b-166} ${x+30} ${b-184}Q${x} ${b-191} ${x-30} ${b-184}Z" fill="url(#gBrass)"/>`;
+ for(const dx of[-25,-12.5,0,12.5,25])s+=flame(x+dx,b-186,.9);
+ s+=`<ellipse cx="${x}" cy="${b-200}" rx="5" ry="8" fill="url(#gBrass)"/><path d="M${x-3} ${b-206}L${x} ${b-222}L${x+3} ${b-206}Z" fill="url(#gBrass)"/><circle cx="${x}" cy="${b-223}" r="2.4" fill="#fff0b0"/>`;
+ return s}
+function urli(x,y){let s=`<path d="M${x-42} ${y}Q${x-38} ${y+30} ${x} ${y+32}Q${x+38} ${y+30} ${x+42} ${y}Z" fill="url(#gBrass)"/>`;
+ for(let i=0;i<70;i++){const a=rnd()*Math.PI,r=rnd(),px=x+Math.cos(a)*38*r,py=y-Math.sin(a)*18*r+2;s+=rnd()<.22?rose(px,py,3.4):jas(px,py,2.8)}
+ return s+`<ellipse cx="${x}" cy="${y}" rx="42" ry="4" fill="none" stroke="#e9c46a" stroke-width="1.5"/>`}
+const C='fill="#3a1e0c" stroke="#a06e3e" stroke-width=".8"';
+function gopuram(cx,cy){let s='';for(let i=0;i<5;i++){const w=46-8*i,y=cy+26-i*10;s+=`<path d="M${cx-w/2} ${y}L${cx+w/2} ${y}L${cx+w/2-3} ${y-9}L${cx-w/2+3} ${y-9}Z" ${C}/>`}
+ return s+`<path d="M${cx-6} ${cy+26}V${cy+16}Q${cx} ${cy+9} ${cx+6} ${cy+16}V${cy+26}Z" fill="#1c0c04"/><circle cx="${cx}" cy="${cy-27}" r="3.4" fill="url(#gBrass)"/>`}
+function lotus(cx,cy){let s=`<circle cx="${cx}" cy="${cy}" r="27" fill="none" stroke="#a06e3e" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="23" fill="none" stroke="#2a150899" stroke-width="2"/>`;
+ for(const a of[-72,-36,0,36,72])s+=`<ellipse cx="${cx}" cy="${cy-6}" rx="5.6" ry="13" transform="rotate(${a} ${cx} ${cy+8})" ${C}/>`;
+ return s+`<path d="M${cx-17} ${cy+9}Q${cx} ${cy+19} ${cx+17} ${cy+9}" fill="none" stroke="#a06e3e" stroke-width="1.2"/><circle cx="${cx}" cy="${cy+7}" r="2.6" fill="url(#gBrass)"/>`}
+function elephant(cx,cy){return`<g transform="translate(${cx} ${cy})" ${C}><rect x="-9" y="5" width="5.5" height="15" rx="1"/><rect x="0" y="5" width="5.5" height="15" rx="1"/><rect x="10" y="4" width="5.5" height="15" rx="1"/><rect x="17" y="3" width="5.5" height="15" rx="1"/>
+ <ellipse cx="5" cy="-1" rx="19" ry="12.5"/><path d="M23 -5Q29 0 26 9" fill="none"/><circle cx="-15" cy="-6" r="9.5"/><path d="M-22 -3Q-30 8 -26 19Q-23 21 -22 17Q-24 9 -17 2Z"/><ellipse cx="-9" cy="-4" rx="6.5" ry="8.5"/>
+ <path d="M-6 -12Q5 -19 18 -11L16 -6Q4 -12 -6 -7Z" fill="#7d0f26"/><path d="M-20 4L-27 7" stroke="#efe3c6" stroke-width="1.6"/><circle cx="-18" cy="-8" r="1.1" fill="#120804" stroke="none"/></g>`}
+function doorLeaf(){let s=`<rect width="100" height="395" fill="url(#gWood)"/>`;
+ for(let i=0;i<16;i++){const x=3+i*6.2+rnd()*2;s+=`<path d="M${x} 0Q${x+rnd()*3-1.5} 200 ${x} 395" stroke="#00000026" stroke-width=".7" fill="none"/>`}
+ s+=`<rect x="1.5" y="1.5" width="97" height="392" fill="none" stroke="#c9973f" stroke-width="1.3" opacity=".85"/>`;
+ for(const[y,h,t]of[[14,80,'g'],[104,80,'l'],[194,80,'l'],[284,98,'e']]){
+  s+=`<rect x="13" y="${y}" width="74" height="${h}" rx="2" fill="#24110699"/><rect x="16" y="${y+3}" width="68" height="${h-6}" rx="2" fill="url(#gPanel)" stroke="#8a5a32" stroke-width="1"/><rect x="21" y="${y+8}" width="58" height="${h-16}" rx="2" fill="none" stroke="#24110699" stroke-width="1.6"/>`;
+  s+=t==='g'?gopuram(50,y+h/2):t==='l'?lotus(50,y+h/2):elephant(52,y+h/2-2)+`<path d="M24 ${y+h-16}H78" stroke="#a06e3e" stroke-width="1"/>`}
+ for(let y=8;y<392;y+=15)s+=`<circle cx="6.5" cy="${y}" r="1.7" fill="url(#gBrass)"/><circle cx="93.5" cy="${y}" r="1.7" fill="url(#gBrass)"/>`;
+ for(const y of[99,189,279])for(let x=22;x<80;x+=11)s+=`<circle cx="${x}" cy="${y}" r="1.7" fill="url(#gBrass)"/>`;
+ s+=`<circle cx="87" cy="186" r="4.5" fill="url(#gBrass)"/><circle cx="87" cy="200" r="9.5" fill="none" stroke="url(#gBrass)" stroke-width="3.2"/><path d="M82 216Q82 209 87 209Q92 209 92 216L94 219H80Z" fill="url(#gBrass)"/><circle cx="87" cy="221" r="1.8" fill="#c9973f"/>`;
+ return s}
+// background: wall, pillars, beam, frame, steps, floor, kolam
+let bg=DEFS+`<rect width="400" height="720" fill="#1b0e07"/>`;
+for(const x of[0,342]){bg+=`<rect x="${x}" y="0" width="58" height="575" fill="url(#gPillar)"/>`;for(let k=1;k<4;k++)bg+=`<path d="M${x+k*14.5} 40V560" stroke="#0007" stroke-width="1.2"/><path d="M${x+k*14.5+1.5} 40V560" stroke="#ffffff10" stroke-width="1"/>`;
+ for(const y of[46,250,520])bg+=`<rect x="${x-2}" y="${y}" width="62" height="12" fill="url(#gBeam)"/><path d="M${x} ${y+6}H${x+58}" stroke="#c9973f55" stroke-dasharray="2 4"/>`}
+bg+=`<rect x="0" y="0" width="400" height="44" fill="#140904"/>`;for(let x=4;x<400;x+=12)bg+=`<rect x="${x}" y="30" width="7" height="10" fill="#3a2212"/>`;
+bg+=`<rect x="40" y="44" width="320" height="50" fill="url(#gBeam)"/>`;for(let x=52;x<350;x+=22)bg+=`<circle cx="${x}" cy="69" r="6" fill="none" stroke="#a06e3e88" stroke-width="1"/><circle cx="${x}" cy="69" r="1.6" fill="#c9973f88"/>`;
+bg+=`<rect x="80" y="92" width="240" height="428" fill="#241106"/><rect x="88" y="99" width="224" height="413" fill="none" stroke="url(#gBrass)" stroke-width="1.4"/>`;
+for(let y=106;y<508;y+=13)bg+=`<circle cx="84" cy="${y}" r="1.3" fill="#c9973f99"/><circle cx="316" cy="${y}" r="1.3" fill="#c9973f99"/>`;
+bg+=`<rect x="100" y="110" width="200" height="395" fill="#0c0603"/>`;
+for(const[y,h,x0,x1]of[[505,18,76,324],[523,22,56,344],[545,25,34,366]])bg+=`<rect x="${x0}" y="${y}" width="${x1-x0}" height="${h}" fill="url(#gStone)"/><rect x="${x0}" y="${y}" width="${x1-x0}" height="1.6" fill="#a89282" opacity=".55"/>`;
+bg+=`<rect x="0" y="570" width="400" height="150" fill="url(#gFloor)"/><rect x="110" y="572" width="180" height="70" fill="#ffd98a" opacity=".05"/>`;
+let k=`<g transform="translate(200 652) scale(1 .4)" fill="none" stroke="#f5efe4" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".88">`;
+for(const r of[14,40,72,118])k+=`<circle r="${r}" vector-effect="non-scaling-stroke"/>`;
+for(let i=0;i<16;i++)k+=`<path transform="rotate(${i*22.5})" d="M0 -40C13 -54 13 -64 0 -72C-13 -64 -13 -54 0 -40Z" vector-effect="non-scaling-stroke"/>`;
+for(let i=0;i<8;i++)k+=`<path transform="rotate(${i*45+22.5})" d="M0 -72C24 -88 22 -108 0 -118C-22 -108 -24 -88 0 -72Z" vector-effect="non-scaling-stroke"/><path transform="rotate(${i*45})" d="M0 -118C10 -128 10 -136 0 -144C-10 -136 -10 -128 0 -118Z" vector-effect="non-scaling-stroke"/>`;
+k+=`</g><g transform="translate(200 652) scale(1 .4)" fill="#f5efe4" opacity=".85">`;for(let i=0;i<48;i++){const a=i/48*6.283;k+=`<circle cx="${(Math.cos(a)*156).toFixed(1)}" cy="${(Math.sin(a)*156).toFixed(1)}" r="2.6"/>`}
+k+=`<circle r="6" fill="#e0506e"/></g>`;bg+=k;
+// foreground: leaves, garlands, bells, lamps, flowers, diyas
+let fg='';const L=[[30,474,160,6,32],[16,505,150,22,30],[40,444,118,-8,25],[10,525,128,38,27],[50,418,96,-18,21]];
+let side='';for(const a of L)side+=leaf(...a);side=`<path d="M28 575Q30 520 36 440" stroke="#2f6b22" stroke-width="5" fill="none"/>`+side;
+fg+=side+`<g transform="translate(400 0) scale(-1 1)">${side}</g>`;
+for(const x of[62,74,326,338])fg+=strand(x,84,x===62||x===338?330:290);
+fg+=swag([56,86,200,168,344,86]);
+fg+=bell(64,92)+bell(336,92);
+fg+=lamp(40,592)+`<g transform="translate(400 0) scale(-1 1)">${lamp(40,592)}</g>`;
+fg+=urli(36,640)+urli(364,640);
+for(let i=0;i<46;i++){const st=[[505,80,320],[523,60,340],[545,38,362]][i%3],x=st[1]+rnd()*(st[2]-st[1]),y=st[0]+1+rnd()*3;fg+=rnd()<.5?jas(x,y,2):`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="2.6" ry="1.4" fill="#d2304f"/>`}
+for(const[x,y]of[[104,507],[296,507],[78,525],[322,525],[120,690],[280,690],[78,612],[322,612],[200,600],[150,708],[250,708]])fg+=diya(x,y,1.1);
+for(let i=0;i<40;i++){const x=20+rnd()*360,y=585+rnd()*130;fg+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(2+rnd()*2).toFixed(1)}" ry="1.3" fill="${rnd()<.6?'#d2304f':'#f5efe4'}" transform="rotate(${(rnd()*180)|0} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}
+fg+=`<rect width="400" height="720" fill="url(#gVig)"/>`;
+const sc=document.querySelector('#curtain .scene');sc.querySelector('.bg').innerHTML=bg;sc.querySelector('.fg').innerHTML=fg;
+const lf=doorLeaf();sc.querySelector('.dl.l svg').innerHTML=lf;sc.querySelector('.dl.r svg').innerHTML=`<g transform="translate(100 0) scale(-1 1)">${lf}</g>`;
+// the same garland and bells across the top of the hero (own gradient ids, since the cover is hidden later)
+addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('.hero');if(!h)return;seed=5;
+ const art=(DEFS+swag([10,8,200,92,390,8])+bell(14,10)+bell(386,10)).replace(/id="g/g,'id="h').replace(/url\(#g/g,'url(#h');
+ const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 400 150');s.setAttribute('class','hswag');s.setAttribute('aria-hidden','true');s.innerHTML=art;h.prepend(s)})}
+</script>
 <canvas id="petals" aria-hidden="true"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="dock" id="dock" hidden><button class="btn" id="bPop" type="button">🎉 Party poppers</button><button class="btn" id="bFlw" type="button">🌸 Flower shower</button><button class="btn line" id="bSnd" type="button" aria-label="Sound on" aria-pressed="true">🔊</button></div>
