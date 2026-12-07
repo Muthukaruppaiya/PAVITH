@@ -16,7 +16,7 @@
 --script:'Great Vibes','Pinyon Script',cursive;--serif:'Cormorant Garamond',Georgia,serif;--caps:'Cinzel',Georgia,serif;--ta:'Noto Serif Tamil',serif}
 *{box-sizing:border-box}
 html{scroll-snap-type:y proximity;scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 50% 0,#3a1d0c,#120804 70%) fixed;color:var(--ink);font:500 1.12rem/1.55 var(--serif);text-align:center;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#3a1d0c,#120804 70%) fixed;color:var(--ink);font:500 1.12rem/1.55 var(--serif);text-align:center;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
 body.shut{overflow:hidden}
 h1,h2,h3,p{margin:0}
 main{max-width:520px;margin:0 auto;box-shadow:0 0 90px #000;container-type:inline-size}
@@ -177,6 +177,10 @@ h2{font:500 clamp(2.3rem,11cqw,3.1rem)/1.1 var(--serif);margin:8px 0 4px}
 @keyframes up{50%{transform:translateY(-6px);opacity:.6}}
 @media (prefers-reduced-motion:reduce){.dl.l,.dl.r,.dglow,.seam,.knock,.seal .gbtn,.swipe i{animation:none!important}}
 
+/* numbers: lining (even-height) figures everywhere; these come last so the font shorthands above don't reset them */
+body *{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.cd b,.dt b,.sqin b{font-weight:600;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'lnum' 1,'tnum' 1}
+.dt b{letter-spacing:.02em}.p2 .sqin .caps{text-shadow:none}
 @media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}.ph::after,.scrolld i,.diya i{animation:none}}
 </style></head>
 <body class="shut">
