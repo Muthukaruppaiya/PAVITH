@@ -150,10 +150,68 @@ main{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 .share{margin-top:26px}
 footer .btn.line{color:var(--gold-l);border-color:var(--gold-l)}
 @media (prefers-reduced-motion:reduce){.mandala,.garland,.ff,.frame::after,.diya i,.diya::after{animation:none!important}.ff{display:none}}
+
+/* --- temple doors (replace the curtain) --- */
+#curtain .drape,#curtain .valance{display:none}
+#curtain{background:#140503;transition:background .8s 1.2s}
+#curtain.open{background:#0000}
+.doors{position:absolute;inset:0;perspective:1800px;transition:opacity .7s 2.3s}
+.open .doors{opacity:0}
+.burst{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#fffbe8,#ffe3a0 18%,#ecd08a66 38%,#0000 66%);opacity:0;pointer-events:none}
+.open .burst{animation:burst 2.6s ease-out .2s forwards}
+@keyframes burst{0%{opacity:0;transform:scale(.4)}35%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+.leaf{position:absolute;top:0;bottom:0;width:50.2%;backface-visibility:hidden;transition:transform 2.7s cubic-bezier(.6,0,.2,1) .25s;
+ background:radial-gradient(circle,#ffe9a8 0 2.5px,#b8862f 3.5px,#5e3410 5px,#0000 6px) 11px 11px/30px 30px,linear-gradient(90deg,#3a1206,#6e2a12 22%,#5a200d 50%,#7a3216 78%,#3a1206);
+ box-shadow:inset 0 0 0 8px #2a0c05,inset 0 0 0 11px #d9ae55,inset 0 0 0 13px #5e3410,inset 0 0 80px #000c}
+.leaf.l{left:0;transform-origin:left center}.leaf.r{right:0;transform-origin:right center}
+.open .leaf.l{transform:rotateY(-105deg)}.open .leaf.r{transform:rotateY(105deg)}
+.pn{position:absolute;inset:calc(118px + env(safe-area-inset-top,0px)) clamp(16px,4.5vw,40px) clamp(22px,4vh,40px);display:grid;grid-template-rows:1fr 1.6fr 1fr;gap:clamp(12px,2.6vh,24px)}
+.pn b{display:flex;align-items:center;justify-content:center;border-radius:10px 10px 6px 6px;background:radial-gradient(ellipse at 50% 40%,#8a3c1a,#5a200d 60%,#3d1408);box-shadow:inset 0 0 0 5px #3d1408,inset 0 0 0 7px #c9973f,inset 0 0 0 9px #3d1408,inset 0 0 26px #000b,0 2px 0 #ffffff14}
+.pn b::after{content:"❁";font:400 clamp(1.6rem,7vw,3.2rem)/1 serif;color:#e8c26c;text-shadow:0 2px 2px #000,0 0 14px #ecd08a66}
+.pn b:nth-child(2)::after{content:"✺";font-size:clamp(2.2rem,11vw,5rem)}
+.l .pn b:nth-child(2){border-radius:60% 10px 6px 6px/30% 10px 6px 6px}.r .pn b:nth-child(2){border-radius:10px 60% 6px 6px/10px 30% 6px 6px}
+.ring{position:absolute;top:64%;width:clamp(34px,8vw,50px);aspect-ratio:1;border-radius:50%;border:5px solid #e0b75e;box-shadow:0 5px 6px #000b,inset 0 0 3px #000}
+.ring::before{content:"";position:absolute;left:50%;top:-14px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#d9ae55 45%,#6b4010)}
+.l .ring{right:16px}.r .ring{left:16px}
+.seam{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:linear-gradient(#0000,#ffe09a 30%,#fff6cf 50%,#ffe09a 70%,#0000);box-shadow:0 0 22px 6px #ffbf4a77;animation:seam 1.8s ease-in-out infinite alternate}
+.open .seam{opacity:0;transition:opacity .3s}
+@keyframes seam{from{opacity:.55}to{opacity:1}}
+.lintel{position:absolute;inset:0 0 auto;height:calc(78px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);z-index:2;display:flex;align-items:center;justify-content:center;
+ background:repeating-linear-gradient(90deg,#0000 0 22px,#d9ae5533 22px 24px),linear-gradient(#2a0c05,#6e2a12 55%,#3a1206);border-bottom:4px solid #d9ae55;box-shadow:0 6px 14px #000a;transition:transform 1.4s ease 1.3s}
+.lintel .suzhi{margin:0;font-size:1.7rem;color:#ffe9a8;text-shadow:0 0 16px #ffbf4a}
+.lintel::before{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:radial-gradient(circle,#ffd45a 0 2px,#f2930d 3px 6px,#c85a00 7px,#0000 7.5px) 0 0/16px 14px repeat-x}
+.lintel::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 10px);height:40px;background:radial-gradient(ellipse 8px 19px at 50% 0,#4f9a34 0 60%,#2f6b22 90%,#0000 100%) 0 0/28px 40px repeat-x;filter:drop-shadow(0 3px 3px #0007)}
+.open .lintel{transform:translateY(-200%)}
+.seal{z-index:3;top:56%}
+.seal .hint{display:block;margin-top:12px;font-size:.85rem;font-style:italic;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.leaf,.lintel,.doors{transition:none!important}.seam,.open .burst{animation:none!important}}
+
+/* --- parchment scrolls that unroll as you reach them --- */
+.scroll{position:relative;max-width:820px;margin:0 auto;padding-bottom:14px}
+.rod{display:block;position:relative;height:26px;margin:0 4px;border-radius:13px;z-index:2;
+ background:linear-gradient(#3a1206,#8a4a1c 22%,#d9a24f 40%,#fff0c0 50%,#c98a3a 62%,#6e3410 85%,#3a1206);box-shadow:0 8px 12px -6px #000a}
+.rod::before,.rod::after{content:"";position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6cf,#e3b960 35%,#9a6420 70%,#4a2a08);box-shadow:0 3px 6px #0008}
+.rod::before{left:-6px}.rod::after{right:-6px}
+.rod.t{margin-bottom:-13px}
+.rod.b{position:absolute;left:0;right:0;top:0;transition:transform 1.9s cubic-bezier(.45,.05,.2,1)}
+.rod.b i{position:absolute;top:22px;width:6px;height:46px;background:linear-gradient(#b8122f,#7d0f26);border-radius:3px}
+.rod.b i::after{content:"";position:absolute;left:-5px;bottom:-14px;width:16px;height:20px;border-radius:40% 40% 50% 50%;background:repeating-linear-gradient(90deg,#d01c3c 0 2px,#8e0f28 2px 4px)}
+.rod.b i:first-child{left:22px}.rod.b i:last-child{right:22px}
+.scroll.un .rod.b{transform:translateY(var(--h,0px))}
+.paper{position:relative;margin:0 14px;padding:52px clamp(18px,5vw,46px) 54px;clip-path:inset(0 0 100% 0);transition:clip-path 1.9s cubic-bezier(.45,.05,.2,1);
+ background:radial-gradient(ellipse at 50% 50%,#0000 55%,#b0782a2e 100%),radial-gradient(circle at 20% 30%,#e8cf9a22,#0000 40%),linear-gradient(90deg,#e6cc98,#f8ebcd 7%,#fdf5e3 50%,#f8ebcd 93%,#e6cc98);
+ box-shadow:0 20px 40px -26px #5a1a1a}
+.paper::before{content:"";position:absolute;inset:16px;border:1.5px solid #b8862f99;outline:1px solid #b8862f55;outline-offset:5px;pointer-events:none}
+.paper::after{content:"❁  ❁  ❁";position:absolute;left:0;right:0;bottom:22px;font-size:.9rem;letter-spacing:.3em;color:#b8862f99}
+.scroll.un .paper{clip-path:inset(-2px -2px -2px -2px)}
+.paper>*{position:relative}
+.paper .count{gap:clamp(5px,2vw,18px)}.paper .count div{width:clamp(58px,16vw,104px)}.paper .count b{font-size:clamp(1.5rem,6vw,2rem)}
+.no-scroll-anim .paper{clip-path:none!important}
+@media (prefers-reduced-motion:reduce){.paper{clip-path:none!important;transition:none}.rod.b{transition:none}}
 </style>
 <div id="curtain" role="dialog" aria-label="Wedding invitation cover">
- <div class="drape l"></div><div class="drape r"></div><div class="valance"></div>
- <div class="seal"><span class="suzhi" aria-hidden="true">உ</span><span class="ta">திருமண அழைப்பிதழ்</span><p>Pavithran<br>&amp;<br>Deva Dharshini</p><small>9 &amp; 10 December 2026</small><button class="btn" id="open" type="button">Open invitation</button></div>
+ <div class="doors" aria-hidden="true"><div class="burst"></div><div class="leaf l"><div class="pn"><b></b><b></b><b></b></div><i class="ring"></i></div><div class="leaf r"><div class="pn"><b></b><b></b><b></b></div><i class="ring"></i></div><div class="seam"></div></div><div class="lintel" aria-hidden="true"><span class="suzhi">உ</span></div>
+ <div class="seal"><span class="suzhi" aria-hidden="true">உ</span><span class="ta">திருமண அழைப்பிதழ்</span><p>Pavithran<br>&amp;<br>Deva Dharshini</p><small>9 &amp; 10 December 2026</small><button class="btn" id="open" type="button">Open the doors</button><span class="hint">Tap to enter the celebration</span></div>
 </div>
 <div id="prog" aria-hidden="true"></div>
 <canvas id="petals" aria-hidden="true"></canvas>
@@ -213,7 +271,7 @@ if(!still){f.onpointermove=e=>{const r=f.getBoundingClientRect();f.style.transfo
    d.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+60}px) scale(${.6+Math.random()*1.6})`,opacity:0}],{duration:1300+Math.random()*1400,easing:'cubic-bezier(.15,.7,.3,1)',fill:'forwards'}).onfinish=()=>d.remove()}
    // sections rise gently the first time they scroll into view
    const io=new IntersectionObserver(a=>a.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.animate([{opacity:.2,transform:'translateY(36px)'},{opacity:1,transform:'none'}],{duration:900,easing:'ease-out'})}),{threshold:.15});
-   document.querySelectorAll('main section>.wrap,footer .wrap').forEach(e=>io.observe(e))}main.forEach(e=>e.inert=false);
+   document.querySelectorAll('footer .wrap').forEach(e=>io.observe(e))}main.forEach(e=>e.inert=false);
   setTimeout(()=>{c.hidden=true;b.classList.remove('reveal')},still?0:3200)}}
 
 // ---- small WebGL renderer ----
@@ -457,6 +515,25 @@ $('open').addEventListener('click',()=>{if(A)return;try{A=new(window.AudioContex
   A.decodeAudioData(u.buffer,playSong,()=>tanpura())}catch(e){tanpura()}});
 $('bSnd').addEventListener('click',()=>setTimeout(setVol,0));
 document.addEventListener('visibilitychange',()=>{if(!A)return;document.hidden?A.suspend():setVol()});
+}
+</script>
+
+<script>
+// --- parchment scrolls: wrap each section, unroll when it comes into view ---
+{const still=matchMedia('(prefers-reduced-motion: reduce)').matches,S=[];
+document.querySelectorAll('main section>.wrap').forEach(w=>{const s=document.createElement('div');s.className='scroll';
+ s.innerHTML='<i class="rod t"></i><div class="paper"></div><i class="rod b"><i></i><i></i></i>';const p=s.children[1];
+ while(w.firstChild)p.append(w.firstChild);w.append(s);S.push(s)});
+const fit=()=>S.forEach(s=>s.style.setProperty('--h',s.children[1].offsetHeight+'px'));fit();
+addEventListener('resize',fit);dispatchEvent(new Event('resize'));
+if(document.fonts)document.fonts.ready.then(fit);
+if(still)S.forEach(s=>s.classList.add('un'));
+else{const chk=()=>{if(document.body.classList.contains('shut'))return;for(const s of S)if(!s.classList.contains('un')&&s.getBoundingClientRect().top<innerHeight*.82){fit();s.classList.add('un')}};
+ addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);document.getElementById('open').addEventListener('click',()=>setTimeout(chk,1300));setInterval(chk,700)}
+// temple bell as the doors open
+document.getElementById('open').addEventListener('click',()=>{try{const A=new(window.AudioContext||window.webkitAudioContext)(),t=A.currentTime+.05;
+ for(const[f,a,d]of[[523,.25,5],[1414,.1,3.5],[2826,.05,2.2],[4180,.03,1.4]]){const o=A.createOscillator(),g=A.createGain();o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(A.destination);o.start(t);o.stop(t+d+.1)}}catch(e){}});
 }
 </script>
 </body></html>
